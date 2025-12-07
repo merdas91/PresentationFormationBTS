@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Bobigny - BTS Maintenance des Véhicules</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Configuration de la police Inter */
+        html { font-family: 'Inter', sans-serif; }
+        
+        /* Style pour les sections en accordéon (interactif) */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            background-color: #f7f7f7;
+        }
+        .accordion-open .accordion-content {
+            max-height: 500px; /* Grande valeur pour permettre l'expansion */
+            transition: max-height 0.7s ease-in;
+            padding: 1rem;
+            border-bottom-left-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+        }
+        /* Style pour les boutons d'appel à l'action */
+        .cta-button {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- En-tête (Header) -->
+    <header class="bg-blue-800 text-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-extrabold tracking-tight">
+                Campus Bobigny <span class="text-yellow-400">| BTS MV</span>
+            </h1>
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <!-- Lien mis à jour vers la nouvelle section Programme -->
+                <a href="#programme" class="hover:text-yellow-400 transition duration-300">Le Programme</a>
+                <a href="#alternance" class="hover:text-yellow-400 transition duration-300">Alternance</a>
+                <a href="#campus" class="hover:text-yellow-400 transition duration-300">Le Campus</a>
+                <a href="#contact" class="bg-yellow-400 text-blue-800 py-1 px-4 rounded-full hover:bg-yellow-300 transition duration-300 shadow-md">S'inscrire</a>
+            </nav>
+            <!-- Menu mobile (simple burger) -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <!-- Menu déroulant mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-700 py-2">
+            <!-- Lien mis à jour vers la nouvelle section Programme -->
+            <a href="#programme" class="block px-4 py-2 hover:bg-blue-600">Le Programme</a>
+            <a href="#alternance" class="block px-4 py-2 hover:bg-blue-600">Alternance</a>
+            <a href="#campus" class="block px-4 py-2 hover:bg-blue-600">Le Campus</a>
+            <a href="#contact" class="block px-4 py-2 bg-yellow-400 text-blue-800 font-bold mt-2 mx-4 rounded-lg text-center">S'inscrire</a>
+        </div>
+    </header>
+
+    <!-- Section Héros (Introduction) -->
+    <section class="bg-blue-600 text-white py-20 md:py-32 shadow-xl">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-4 animate-fadeIn">
+                Devenez l'Expert de la Mobilité du Futur
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 font-light max-w-4xl mx-auto">
+                Le **BTS Maintenance des Véhicules (MV)** à Bobigny, c'est la voie rapide vers une carrière passionnante et technologique en alternance.
+            </p>
+            <a href="#contact" class="cta-button inline-block bg-yellow-400 text-blue-800 text-xl font-bold py-3 px-10 rounded-full shadow-lg hover:bg-yellow-300 transition duration-300">
+                Démarrer Votre Alternance Aujourd'hui
+            </a>
+            <div class="mt-8 text-sm">
+                <span class="font-semibold">Option A : Voitures Particulières</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2 : Pourquoi le BTS MV ? (Interactive Accordion) -->
+    <section id="avantages" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl md:text-4xl font-bold text-center mb-12 text-blue-800">
+                Pourquoi choisir le BTS MV à Bobigny ?
+            </h3>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+
+                <!-- Avantage 1 : Technologie de Pointe -->
+                <div class="rounded-lg shadow-md border border-gray-200 accordion-item">
+                    <button class="flex justify-between items-center w-full p-5 text-left font-semibold text-lg bg-blue-100 hover:bg-blue-200 rounded-lg focus:outline-none" onclick="toggleAccordion(this)">
+                        <span>1. Une Technologie Ultra-Pointue</span>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-700">
+                            Le métier a changé. Au Campus de Bobigny, vous ne travaillez pas sur de vieux modèles, mais sur des véhicules de nouvelle génération : **électriques, hybrides, connectés et autonomes**. Vous apprendrez le diagnostic électronique, l'analyse des systèmes complexes et l'utilisation d'outils numériques spécialisés.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Avantage 2 : Diplôme Bac+2 Reconnu -->
+                <div class="rounded-lg shadow-md border border-gray-200 accordion-item">
+                    <button class="flex justify-between items-center w-full p-5 text-left font-semibold text-lg bg-blue-100 hover:bg-blue-200 rounded-lg focus:outline-none" onclick="toggleAccordion(this)">
+                        <span>2. Un Diplôme d'État Bac+2 Garanti</span>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-700">
+                            Le Brevet de Technicien Supérieur (BTS) est un diplôme national, reconnu par les professionnels. Il vous prépare à des postes à responsabilités : **chef d'équipe, réceptionnaire, ou technicien expert**. C'est une base solide pour toute votre carrière dans l'automobile.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Avantage 3 : Taux d'Emploi Élevé -->
+                <div class="rounded-lg shadow-md border border-gray-200 accordion-item">
+                    <button class="flex justify-between items-center w-full p-5 text-left font-semibold text-lg bg-blue-100 hover:bg-blue-200 rounded-lg focus:outline-none" onclick="toggleAccordion(this)">
+                        <span>3. Des Débouchés Immédiats et Évolutifs</span>
+                        <svg class="w-6 h-6 transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <p class="text-gray-700">
+                            L'automobile est un secteur en constante demande de techniciens qualifiés. Le BTS MV de Bobigny est très apprécié des employeurs. Avec de l'expérience, vous pourrez évoluer vers l'expertise, la formation, ou la gestion d'un centre de profit.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Programme Détaillé -->
+    <section id="programme" class="py-16 md:py-24 bg-blue-50">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl md:text-4xl font-bold text-center mb-12 text-blue-800">
+                Aperçu du Programme de Formation (BTS MV)
+            </h3>
+            
+            <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+                
+                <!-- Bloc 1 : Matières Générales -->
+                <div class="bg-white p-8 rounded-xl shadow-xl border-l-4 border-yellow-500">
+                    <h4 class="text-2xl font-extrabold mb-5 text-yellow-600 flex items-center">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.253"></path></svg>
+                        Matières Générales
+                    </h4>
+                    <ul class="space-y-3 text-gray-700 text-lg">
+                        <li class="flex items-center">Culture Générale & Expression (3h/semaine)</li>
+                        <li class="flex items-center">Anglais (Langue Vivante 1) (3h/semaine)</li>
+                        <li class="flex items-center">Mathématiques (4h/semaine)</li>
+                        <li class="flex items-center">Sciences Physiques & Chimie (4h/semaine)</li>
+                        <li class="flex items-center">Économie & Gestion (Épreuve de Synthèse)</li>
+                    </ul>
+                </div>
+
+                <!-- Bloc 2 : Matières Professionnelles -->
+                <div class="bg-white p-8 rounded-xl shadow-xl border-l-4 border-blue-500">
+                    <h4 class="text-2xl font-extrabold mb-5 text-blue-600 flex items-center">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        Matières Professionnelles
+                    </h4>
+                    <ul class="space-y-3 text-gray-700 text-lg">
+                        <li class="font-semibold">Analyse Fonctionnelle & Structurelle des Systèmes</li>
+                        <li class="font-semibold">Technologie et Intervention sur Véhicules (9h/semaine)</li>
+                        <li class="font-semibold">Organisation et Gestion de la Maintenance (2h/semaine)</li>
+                        <li class="font-semibold">Diagnostic Complexe et Contrôle des Performances</li>
+                        <li class="font-semibold">Gestion de la Relation Client / Après-Vente</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3 : L'Alternance (Focus sur les avantages financiers et pro) -->
+    <section id="alternance" class="py-16 md:py-24 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl md:text-4xl font-bold text-center mb-12 text-blue-800">
+                Votre Contrat Gagnant : L'Alternance
+            </h3>
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Carte 1 : Zéro Frais -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-blue-500">
+                    <div class="text-5xl text-blue-500 mb-4 text-center">💰</div>
+                    <h4 class="text-xl font-bold mb-3 text-center">Formation Gratuite</h4>
+                    <p class="text-gray-600 text-center">
+                        Vos frais de scolarité sont intégralement pris en charge par l'entreprise d'accueil. Vous étudiez et vous vous formez **gratuitement**.
+                    </p>
+                </div>
+
+                <!-- Carte 2 : Salaire -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-yellow-500">
+                    <div class="text-5xl text-yellow-500 mb-4 text-center">💳</div>
+                    <h4 class="text-xl font-bold mb-3 text-center">Vous Êtes Rémunéré</h4>
+                    <p class="text-gray-600 text-center">
+                        En tant qu'apprenti, vous êtes un salarié. Vous recevez un salaire chaque mois. Gagnez votre indépendance tout en préparant votre diplôme !
+                    </p>
+                </div>
+
+                <!-- Carte 3 : Emploi -->
+                <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-green-500">
+                    <div class="text-5xl text-green-500 mb-4 text-center">💼</div>
+                    <h4 class="text-xl font-bold mb-3 text-center">100% Expérience Pro</h4>
+                    <p class="text-gray-600 text-center">
+                        Deux ans d'expérience professionnelle concrète à ajouter à votre CV. C'est le meilleur atout pour garantir votre emploi après le BTS.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4 : Le Campus (Bobigny et ses atouts) -->
+    <section id="campus" class="py-16 md:py-24 bg-blue-800 text-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl md:text-4xl font-bold text-center mb-12 text-yellow-400">
+                Le Campus des Métiers et de l'Entreprise à Bobigny
+            </h3>
+            
+            <div class="flex flex-col md:flex-row items-center gap-12 max-w-6xl mx-auto">
+                <div class="md:w-1/2">
+                    <img src="https://placehold.co/800x500/0000FF/FFFFFF?text=Atelier+Technologique+Bobigny" alt="[Image d'un atelier moderne de maintenance automobile]" class="rounded-xl shadow-2xl w-full h-auto object-cover">
+                </div>
+                <div class="md:w-1/2 space-y-6">
+                    <p class="text-lg">
+                        Le Campus de Bobigny est un lieu unique dédié à la réussite des apprentis. Nous mettons tout en œuvre pour que vous excelliez dans votre domaine :
+                    </p>
+                    <ul class="list-disc list-inside space-y-3 pl-5 text-lg">
+                        <li class="font-semibold">Des **ateliers modernes** équipés des dernières technologies constructeurs.</li>
+                        <li class="font-semibold">Un **accompagnement personnalisé** pour vous aider à trouver votre contrat d'apprentissage.</li>
+                        <li class="font-semibold">Des **formateurs experts** issus du monde professionnel.</li>
+                        <li class="font-semibold">Un environnement dynamique au cœur de la **Seine-Saint-Denis (93)**.</li>
+                    </ul>
+                    <div class="pt-4">
+                        <a href="https://www.bobigny.fr/l-enseignement-l-orientation-et-les-formations/la-formation-professionnelle/campus-des-metiers-et-de-l-entreprise-2320.html" target="_blank" class="text-yellow-400 hover:text-yellow-300 font-bold underline transition duration-300">
+                            Voir plus d'informations sur le Campus (Lien externe) &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5 : Appel à l'Action / Contact (Mise à jour pour les préinscriptions) -->
+    <section id="contact" class="py-16 md:py-24 bg-white text-center">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl md:text-5xl font-extrabold text-blue-800 mb-4">
+                Prêt à devenir Technicien Expert ?
+            </h3>
+            <p class="text-xl text-gray-700 mb-10 max-w-3xl mx-auto">
+                Ne perdez pas de temps ! Voici les étapes pour vous préinscrire au BTS Maintenance des Véhicules du Campus de Bobigny.
+            </p>
+            
+            <div class="max-w-4xl mx-auto p-8 bg-gray-100 rounded-2xl shadow-xl border-t-8 border-yellow-400 grid md:grid-cols-2 gap-8 items-start">
+                
+                <!-- Colonne Gauche : QR Code pour l'inscription -->
+                <div class="flex flex-col items-center justify-center bg-white p-6 rounded-xl shadow-lg border border-gray-200">
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">
+                        Accès Direct Candidature
+                    </h4>
+                    <!-- QR Code généré via Google Chart API pour le lien de préinscription -->
+                    <img src="https://chart.googleapis.com/chart?chs=150x150&cht=qr&chl=https://www.cma-idf.fr/metiers-et-formations/mecanicien" 
+                         alt="QR Code vers le formulaire de préinscription" 
+                         class="rounded-lg shadow-md mb-3 border-4 border-yellow-400">
+                    <p class="text-sm text-gray-600 text-center">
+                        Scannez pour accéder au formulaire de préinscription de la CMA Île-de-France.
+                    </p>
+                </div>
+
+                <!-- Colonne Droite : Modalités et Contact -->
+                <div class="space-y-4 text-left">
+                    <h4 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 2m0 0l-2-2m2 2V9m6-1h6a2 2 0 012 2v8a2 2 0 01-2 2H3a2 2 0 01-2-2v-8a2 2 0 012-2h6m4 0H9"></path></svg>
+                        Les Étapes Clés
+                    </h4>
+
+                    <p class="font-semibold text-blue-700">Étape 1 : Candidature en Ligne</p>
+                    <p class="pl-4 text-gray-700 text-sm">
+                        Rendez-vous sur le site de la CMA Formation Île-de-France pour déposer votre dossier :
+                    </p>
+                    <a href="https://www.cma-idf.fr/metiers-et-formations/mecanicien" target="_blank" class="cta-button w-full mt-2 inline-flex items-center justify-center bg-blue-500 text-white text-lg font-bold py-3 px-6 rounded-full shadow-lg hover:bg-blue-600 transition duration-300">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4m-4 5a4 4 0 004-4v-6a4 4 0 00-4-4h-6a4 4 0 00-4 4v6a4 4 0 004 4h6z"></path></svg>
+                        Accéder au Formulaire
+                    </a>
+
+                    <p class="font-semibold text-blue-700 mt-6 pt-4 border-t border-gray-300">Étape 2 : Entretien et Accompagnement</p>
+                    <p class="pl-4 text-gray-700 text-sm">
+                        Après validation de votre dossier, vous serez contacté(e) pour un entretien de positionnement. Notre équipe vous accompagne ensuite dans la recherche de votre entreprise d'accueil !
+                    </p>
+
+                    <div class="mt-6">
+                        <p class="text-sm text-gray-500">
+                            Besoin d'aide ou d'informations complémentaires ? Contactez directement le Campus :
+                        </p>
+                        <p class="flex items-center mt-1 text-lg font-bold text-gray-700">
+                            <span class="text-blue-500 mr-2">📞</span> 01 41 83 38 38
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page (Footer) -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 text-center text-sm">
+            &copy; 2025 Campus des Métiers et de l'Entreprise Bobigny. | BTS Maintenance des Véhicules.
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Fonction pour basculer l'état d'ouverture/fermeture d'un accordéon.
+         * @param {HTMLElement} button - Le bouton cliqué.
+         */
+        function toggleAccordion(button) {
+            const item = button.closest('.accordion-item');
+            const content = item.querySelector('.accordion-content');
+            const icon = button.querySelector('svg');
+
+            // Basculer la classe 'accordion-open' sur l'élément parent
+            item.classList.toggle('accordion-open');
+            
+            // Mise à jour de l'icône de flèche
+            if (item.classList.contains('accordion-open')) {
+                icon.style.transform = 'rotate(180deg)';
+                // Réglage de la hauteur max pour permettre le déroulement
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+                content.style.maxHeight = null;
+            }
+        }
+
+        // Script pour le menu mobile
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Fermer le menu mobile après avoir cliqué sur un lien
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
